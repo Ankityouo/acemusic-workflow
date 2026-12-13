@@ -1,4 +1,4 @@
-# Creates the three ACE Music desktop shortcuts. Run via setup.cmd.
+# Creates the ACE Music desktop shortcuts. Run via setup.cmd.
 $ErrorActionPreference = 'Stop'
 $ws = New-Object -ComObject WScript.Shell
 $desktop = [Environment]::GetFolderPath('Desktop')
@@ -6,10 +6,11 @@ $bin = Join-Path $env:USERPROFILE '.local\bin'
 $iconPath = Join-Path $env:USERPROFILE '.local\share\acemusic\acemusic-icon.ico'
 $icon = if (Test-Path $iconPath) { $iconPath } else { $null }
 
+# One start shortcut for every GPU: ace-music.cmd detects VRAM at runtime
+# and routes to the standard profile (>= 8 GB) or the 4 GB hybrid profile.
 $shortcuts = @(
-  @{ Name = 'ACE Music';                  Target = Join-Path $bin 'ace-music-ui.cmd' },
-  @{ Name = 'ACE Music (4GB - RAM mode)'; Target = Join-Path $bin 'ace-music-4gb-ram.cmd' },
-  @{ Name = 'Stop ACE Music';             Target = Join-Path $bin 'ace-music-stop.cmd' }
+  @{ Name = 'ACE Music';      Target = Join-Path $bin 'ace-music.cmd' },
+  @{ Name = 'Stop ACE Music'; Target = Join-Path $bin 'ace-music-stop.cmd' }
 )
 
 foreach ($s in $shortcuts) {

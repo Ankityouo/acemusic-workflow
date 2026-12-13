@@ -12,9 +12,20 @@ app first (step 1), then run `setup.cmd` (step 2).
 
 | Shortcut | What it does |
 |---|---|
-| **ACE Music** | Starts the service with the default profile and opens the web UI |
-| **ACE Music (4GB - RAM mode)** | Low-VRAM profile: staged LM, hybrid DiT/decoder (VRAM + RAM), audio models capped at 4 GiB VRAM |
+| **ACE Music** | Auto-detects your GPU memory, starts the right profile, opens the web UI |
 | **Stop ACE Music** | Stops everything and frees the GPU |
+
+The launcher picks the profile for you — there is nothing to choose at
+install time:
+
+| Your VRAM | Profile used |
+|---|---|
+| 8 GB or more (8 / 12 / 16 / 24 GB) | Standard profile — more VRAM just makes it faster |
+| Below 8 GB (4 / 6 GB) | 4 GB VRAM + RAM hybrid: staged LM, hybrid DiT/decoder, audio models capped at 4 GiB VRAM |
+
+If GPU detection ever fails, the launcher starts the standard profile and
+tells you; `ace-music-4gb-ram.cmd` stays installed in
+`%USERPROFILE%\.local\bin` so you can always force the low-VRAM mode by hand.
 
 ## Requirements
 
@@ -43,6 +54,9 @@ acemusic download --precision int4
 
 ## How the scripts work
 
+- The launcher reads your GPU memory with `nvidia-smi` and routes to the
+  standard profile (≥ 8 GB VRAM) or the 4 GB hybrid profile (< 8 GB) at
+  runtime — the same shortcut works on every card.
 - They first run `acemusic.exe service stop`, so a stale service can never
   block a fresh start.
 - After starting, they read the URL the service *actually* reports from
