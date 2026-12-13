@@ -31,14 +31,22 @@ tells you; `ace-music-4gb-ram.cmd` stays installed in
 
 - Windows 10/11
 - NVIDIA GPU — 8 GB+ VRAM for the default mode; **4 GB VRAM + 16 GB system RAM** for the low-VRAM mode
-- ~9 GB free disk for model weights (DiT ~5.9 GB, language model ~2.6 GB INT8, decoder ~0.7 GB)
+- ~13 GB free disk for the app + model weights (DiT ~5.9 GB, language model ~2.6 GB INT8, decoder ~0.7 GB, plus runtime)
 - The official ACE Music app installed — it provides `acemusic.exe` in `%USERPROFILE%\.local\bin`
 
 ## Install
 
-1. **Install the official ACE Music app** from the
-   [official site](https://acemusic.ai/acemusic-v1-flash/) (download/installer
-   link on that page). Its first launch downloads the model weights.
+1. **Install the official ACE Music app** (one click):
+   [ACE-Music-Windows-x64-setup.exe](https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/ACE-Music-Windows-x64-setup.exe)
+   — or paste this one line into PowerShell:
+
+   ```powershell
+   irm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.ps1 | iex
+   ```
+
+   Its first launch picks the configuration for your GPU and downloads the
+   models. Official project page:
+   [ACE-Music/ACE-Music-V1-Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash)
 2. **Download or clone this repo** and run `setup.cmd`.
    It copies the three scripts to `%USERPROFILE%\.local\bin` and creates the
    desktop shortcuts.
@@ -99,5 +107,6 @@ but slower.
 
 ## Credits
 
-- Model & app: ACE Music V1 Flash — official site:
+- Model & app: ACE Music V1 Flash —
+  <https://github.com/ACE-Music/ACE-Music-V1-Flash> ·
   <https://acemusic.ai/acemusic-v1-flash/>
