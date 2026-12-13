@@ -73,6 +73,13 @@ acemusic download --precision int4
 - The 4 GB mode runs on port 23766 with `--staged` and keeps its song library
   separate in `%USERPROFILE%\Music\ACE Music (4GB RAM mode)`.
 
+## Prompt guide
+
+`ACE-Music-Prompt-Guide.md` (repo root) teaches any AI chat — ChatGPT, Claude,
+Gemini, or a local LLM — how to turn an idea into a ready-to-paste ACE Music
+prompt. Download it, drop the file into your chat, describe the song you want,
+and copy the caption + lyrics it gives you straight into the app.
+
 ## Performance (verified on RTX 5070 Ti 16 GB, Dec 2026)
 
 - First launch after install: models load in roughly 60–80 s, then the UI is
